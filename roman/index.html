@@ -21,6 +21,7 @@ small,#color,.label{font:bold 12px 'Courier New',monospace;letter-spacing:.2em;t
 small{display:flex;align-items:center;justify-content:center;gap:14px}
 small:before,small:after{content:"";background:repeating-linear-gradient(115deg,var(--accent) 0 4px,transparent 4px 7px);width:32px;height:10px}
 h1{margin:1.3vh 0 0;font:italic 1000 min(21vw,12svh)/.97 'Arial Black',Arial,sans-serif;letter-spacing:-.075em;transform:scaleX(1.03);padding-right:.08em;background:linear-gradient(#fff 10%,#bbdfe5 63%,#689eac 65%,#fff 95%);background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 5px 0 #081f27)}
+#nope{margin:1.4vh 0 0;font:italic 800 clamp(16px,4.6vw,21px)/1.2 Arial,sans-serif;color:#fff;text-shadow:0 2px 3px #000,0 0 14px #000}
 footer{bottom:max(3%,env(safe-area-inset-bottom));background:linear-gradient(transparent,#020608bb 42%,#020608dd);padding:20px 0 4px;box-shadow:0 28px 24px #020608dd}
 #color{display:block;font-size:11px;letter-spacing:.17em;text-shadow:0 2px 4px black}
 #colors{display:flex;justify-content:center;margin:8px 0 16px;gap:7px}
@@ -73,7 +74,7 @@ p:last-child{margin:0;font-style:italic}
 <g id="lights"><use href="#beam" transform="translate(238 789)"/><use href="#beam" transform="translate(785 789) scale(-1 1)"/></g>
 </svg></div>
 <canvas aria-hidden="true"></canvas>
-<header><small>Christmas &nbsp; 2026</small><h1>ROMAN</h1></header>
+<header><small>Christmas &nbsp; 2026</small><h1>ROMAN</h1><p id="nope">No, it’s not a car. Nice try.</p></header>
 <footer>
 <span id="color" aria-live="polite">Paint / Burnt orange</span>
 <div id="colors" role="group" aria-label="Choose your paint">
