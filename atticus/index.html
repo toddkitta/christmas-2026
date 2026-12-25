@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>For Atticus</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Sora:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+body{background:#6ccf4a;color:#1b1430;font:400 17px/1.62 Sora,sans-serif}
+h1,h2,h3,.px{font-family:Silkscreen,sans-serif;font-weight:700;font-variant-ligatures:none}
+#cover{background:linear-gradient(#5b3fd6 0 70%,#6ccf4a 70% 74%,#8a5a35 74%);color:#fff;user-select:none;-webkit-user-select:none}
+#cover h1{font-size:clamp(1.9rem,9vw,4.2rem)}
+.hp{width:min(84vw,360px);margin:20px 0 10px;text-align:left;font-size:1.3rem}
+.bar{height:28px;border:5px solid #1b1430;background:#1b1430;margin-top:4px}.bar i{display:block;height:100%;width:100%;background:#ff3d57;transition:width .12s}
+.boss{width:min(56vw,230px);touch-action:manipulation;animation:bob 1s steps(2) infinite}
+.boss svg{width:100%;display:block;shape-rendering:crispEdges}
+.boss.hit{animation:hit .16s}.boss.dead{animation:dead 1s forwards}
+@keyframes bob{50%{transform:translateY(-10px)}}@keyframes hit{50%{transform:translate(9px,-4px) rotate(6deg);filter:brightness(2.2)}}@keyframes dead{to{transform:rotate(96deg) translate(50px,30px);opacity:.15}}
+.taunt{margin-top:16px;font-size:1.1rem;min-height:3.4em;max-width:17em;background:#1b1430;padding:10px 18px}
+header{background:#5b3fd6;color:#fff;padding:58px 0;border-bottom:14px solid #1b1430}
+header h1{font-size:clamp(2.3rem,11.5vw,5.4rem);line-height:1}header p{font-size:1.2rem;margin-top:20px;max-width:30ch}
+section{padding:54px 0 0}h2{font-size:clamp(1.6rem,7vw,2.6rem);margin-bottom:12px}
+.lv{background:#fff;border:6px solid #1b1430;margin-top:16px;padding:20px 22px}.lv h3{font-size:1.25rem;margin-bottom:4px}
+.lv.b{background:#ff3d57;color:#fff}
+.sq{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:20px}.sq div{background:#1b1430;color:#fff;padding:18px 12px;text-align:center;font-size:1rem}
+.end{background:#1b1430;color:#fff;margin-top:58px;padding:50px 0 66px}.end p{margin-top:12px;font-size:1.1rem}
+</style></head><body>
+<main id="cover"><h1>For Atticus</h1><div class="hp px">BOSS: DAD<div class="bar"><i id="hp"></i></div></div>
+<button class="boss" id="go" aria-label="Attack the boss"><svg viewBox="0 0 16 20"><path fill="#ffc93c" d="M3 0h2v2h2V0h2v2h2V0h2v4H3z"/><path fill="#5a3820" d="M3 4h10v2H3z"/><path fill="#f0b88d" d="M3 6h10v5H3z"/><path fill="#fff" d="M4 7h3v2H4zM9 7h3v2H9z"/><path fill="#1b1430" d="M5 7h2v2H5zM9 7h2v2H9zM4 6h3v1H4zM9 6h3v1H9z"/><path fill="#5a3820" d="M3 9h1v2h8V9h1v4H3z"/><path fill="#fff" d="M6 10h4v1H6z"/><path fill="#ff3d57" d="M3 13h10v4H3z"/><path fill="#c51f3d" d="M1 13h2v4H1zM13 13h2v4h-2z"/><path fill="#ffc93c" d="M7 13h2v4H7z"/><path fill="#243a8f" d="M4 17h3v3H4zM9 17h3v3H9z"/></svg></button>
+<p class="taunt px" id="say" aria-live="polite">Tap to attack!</p></main>
+<article id="gift" hidden>
+<header><div class="wrap"><h1>Real life battle unlocked</h1><p>That was the practice round. Now you fight me in person.</p></div></header>
+<div class="wrap"><section><h2>Your mission</h2><p>Pick three friends. I'm taking all of you to a huge multi-level laser tag arena with bases to capture and live scores. No controllers. No lag. No excuses.</p>
+<div class="sq px"><div>YOU<br>Captain</div><div>FRIEND 1<br>You pick</div><div>FRIEND 2<br>You pick</div><div>FRIEND 3<br>You pick</div></div></section>
+<section><h2>The levels</h2>
+<div class="lv"><h3>1. Drop in</h3>Everybody for themselves. Learn the map. Find the good hiding spots.</div>
+<div class="lv"><h3>2. Base raid</h3>Your squad works together to take the enemy base.</div>
+<div class="lv"><h3>3. Protect the VIP</h3>One of you is worth everything. The others keep him in the game.</div>
+<div class="lv b"><h3>4. BOSS FIGHT: Dad</h3>All of you against me. I've been training. I've also been stretching.</div>
+<div class="lv"><h3>Loot</h3>Pizza for the whole squad. Bragging rights for life, but only if you beat me.</div></section></div>
+<div class="end"><div class="wrap"><h2>One more thing, Captain</h2><p>I love watching you play. I'd rather play with you. This day is all yours: your squad, your plan, your rules.</p><p><b>Merry Christmas. Love, Dad (the final boss)</b></p></div></div>
+</article>
+<script src="../assets/gift.js"></script><script>
+let h=12;const T={11:'Ha! That tickled.',9:'Is that all you got?',7:'Hey! Not the crown!',5:'OK, ow.',3:'My back! My actual back!',1:'Wait, wait, let\'s talk about this...'};
+go.onclick=()=>{if(h<=0)return;h--;hp.style.width=h/12*100+'%';if(T[h])say.textContent=T[h];tone(420,90,.12,'square',.09);go.classList.remove('hit');void go.offsetWidth;go.classList.add('hit');
+if(!h){say.textContent='Boss defeated!';go.classList.add('dead');[262,330,392,523,659,784].forEach((f,i)=>tone(f,f,.22,'square',.06,.2+i*.11));openGift(['#ff3d57','#ffc93c','#5b3fd6','#fff'],1500)}}
+</script></body></html>

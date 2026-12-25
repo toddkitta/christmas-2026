@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>For Lucia</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,800;1,6..96,500&family=Jost:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+body{background:#fff;color:#221019;font:400 18px/1.6 Jost,sans-serif}
+h1,h2,.i{font-family:'Bodoni Moda',serif;font-weight:800}
+#cover{background:#ff8fb3;padding:18px}
+.mag{position:relative;width:min(100%,430px);height:min(calc(100svh - 36px),690px);background:linear-gradient(160deg,#ffd9e2,#ff5f8f 58%,#d21f56);box-shadow:0 22px 60px #7a0f3566;overflow:hidden;color:#fff;transform-origin:left;transition:transform 1.3s ease-in;display:block;text-align:left}
+.mag.turn{transform:perspective(1400px) rotateY(-100deg)}
+.mast{position:absolute;left:0;right:0;top:4px;text-align:center;font:800 clamp(5rem,29vw,8.4rem)/1 'Bodoni Moda',serif;letter-spacing:-.05em;color:#fff}
+.mag svg{position:absolute;left:50%;top:24%;height:52%;transform:translateX(-50%)}
+.ln{position:absolute;font-weight:600;font-size:1.12rem;line-height:1.2;max-width:9.5em}
+.ln b{display:block;font:500 italic 1.7rem/1 'Bodoni Moda',serif;margin-bottom:4px}
+.tap{position:absolute;left:0;right:0;bottom:0;background:#221019;text-align:center;padding:15px;font-weight:600}
+header{background:#ff5f8f;color:#fff;padding:60px 0 56px}
+header h1{font-size:clamp(3.3rem,16vw,7rem);line-height:.92;letter-spacing:-.03em;color:#221019}
+header p{font-size:1.3rem;margin-top:22px;max-width:29ch;color:#221019;font-weight:500}
+.item{padding:44px 0;border-bottom:1px solid #221019;display:grid;gap:10px}
+.item h2{font-size:clamp(2.1rem,9vw,3.3rem)}.item h2 i{font-weight:500;color:#d21f56}
+.item p{max-width:52ch}
+.rules{background:#ffd9e2;padding:54px 0;margin-top:60px}.rules h2{font-size:2.3rem;margin-bottom:12px}.rules ul{padding-left:1.1em}.rules li{padding:7px 0}
+.end{padding:58px 0 84px}.end p{font:500 italic 1.65rem/1.35 'Bodoni Moda',serif}
+</style></head><body>
+<main id="cover"><button class="mag" id="go" aria-label="Open the magazine"><span class="mast">Lucia</span>
+<svg viewBox="0 0 200 300" aria-hidden="true"><rect x="62" y="150" width="76" height="140" rx="6" fill="#221019"/><rect x="62" y="168" width="76" height="9" fill="#ffd27a"/><rect x="70" y="84" width="60" height="70" fill="#ffd27a"/><rect x="70" y="92" width="10" height="60" fill="#fff8"/><path d="M76 86V44Q104 4 124 26V86Z" fill="#b3123f"/><path d="M76 44Q104 4 124 26Q104 34 76 60Z" fill="#e2446f"/></svg>
+<span class="ln" style="left:16px;top:26%;max-width:5.4em"><b>The style issue</b>One stylist. One very lucky dad.</span><span class="ln" style="right:12px;bottom:88px;text-align:right"><b>Exclusive</b>Her plans for one very big day</span><span class="tap">Open the issue</span></button></main>
+<article id="gift" hidden>
+<header><div class="wrap"><h1>Your day. Your style.</h1><p>A whole day out, just you and me, and you're in charge of how it looks.</p></div></header>
+<div class="wrap">
+<div class="item"><h2>The <i>makeup lesson</i></h2><p>One on one with a professional makeup artist. Skincare, technique, the tricks they actually use. You leave knowing how to do it yourself.</p></div>
+<div class="item"><h2>The <i>shopping</i></h2><p>You get your own budget and your own stylist, which is also you. Build a look from scratch. I carry the bags and give opinions only when asked.</p></div>
+<div class="item"><h2>The <i>dinner</i></h2><p>Somewhere nice, in the new outfit. Order whatever you want. We take one really good photo together.</p></div>
+<div class="item" style="border:0"><h2>The <i>next video</i></h2><p>New look, new skills. I'm pretty sure your three favorite people are going to want in on this.</p></div></div>
+<div class="rules"><div class="wrap"><h2>Rules for Dad</h2><ul><li>No sighing outside a fitting room.</li><li>No saying "that's nice" about everything.</li><li>No asking if we're almost done.</li><li>If the stylist says I need a new shirt, I need a new shirt.</li></ul></div></div>
+<div class="end"><div class="wrap"><p>You already have your own style. I just want a front-row seat.<br>Merry Christmas. Love, Dad</p></div></div>
+</article>
+<script src="../assets/gift.js"></script><script>go.onclick=()=>{go.disabled=true;go.classList.add('turn');[523,659,784,1046].forEach((f,i)=>tone(f,f,.5,'triangle',.08,i*.11));openGift(['#ff5f8f','#ffd27a','#221019','#ffd9e2'],1200)}</script></body></html>

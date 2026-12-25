@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>For Scarlett</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Karla:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+body{background:#fbf6ea;color:#17324a;font:400 18px/1.62 Karla,sans-serif}
+h1,h2,h3{font-family:'DM Serif Display',serif;font-weight:400}
+#cover{position:relative;overflow:hidden;justify-content:flex-start;padding-top:12vh;background:linear-gradient(#4f9fd6,#a9d8f0 62%,#dff1f5)}
+#cover h1{font-size:clamp(2.8rem,12vw,5rem);color:#fff;text-shadow:0 2px 14px #17608f88}
+#cover p{color:#0f3550;font-weight:500;margin-top:10px;font-size:1.15rem}
+.cl{position:absolute;background:#fff;border-radius:99px;opacity:.9;width:190px;height:46px;animation:drift 26s ease-in-out infinite alternate}
+.cl:before,.cl:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cl:before{width:84px;height:84px;left:30px;top:-42px}.cl:after{width:62px;height:62px;right:30px;top:-26px}
+@keyframes drift{to{transform:translateX(50px)}}
+.stairs{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.stairs i{display:block;height:17px;background:#e9f3f6;border-top:3px solid #fff;border-bottom:1px solid #9cc4d6}
+.door{width:128px;height:222px;background:#0b0f14;perspective:700px;padding:0;border:4px solid #8dc6e2;display:block}
+.door span{display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(#79bde2,#98cfea);transform-origin:left;transition:transform 1.5s ease-in;color:#0f3550;font:700 .95rem Karla,sans-serif;letter-spacing:.14em;position:relative}
+.door span:after{content:"";position:absolute;right:11px;top:52%;width:11px;height:11px;border-radius:50%;background:#0f3550}
+.door.open span{transform:rotateY(-104deg)}
+header{background:#0b0f14;color:#fbf6ea;padding:84px 0 76px}
+header h1{font-size:clamp(3.2rem,14.5vw,6.4rem);line-height:.94}header h1 em{color:#8fd0f0}
+header p{font-size:1.25rem;margin-top:26px;max-width:34ch}
+section{padding:60px 0 0}h2{font-size:clamp(2rem,8vw,3rem);margin-bottom:14px}
+.first{background:#8fd0f0;margin-top:60px;padding:52px 0 56px}.first section,.big section{padding:0}
+.first h2 em,.big h2 em{font-style:italic}
+.rules{padding:0;list-style:none;margin-top:8px}.rules li{padding:16px 0;border-bottom:1px solid #17324a44;font-size:1.1rem}
+.rules b{font-weight:700}
+.big{background:#c33d2e;color:#fff6ea;margin-top:60px;padding:56px 0 60px}
+.foot{padding:56px 0 80px}.foot p{font:400 1.6rem/1.35 'DM Serif Display',serif}
+</style></head><body>
+<main id="cover"><i class="cl" style="top:38%;left:-40px"></i><i class="cl" style="top:27%;right:-70px;animation-duration:34s"></i>
+<h1>For Scarlett</h1><p>There's a door in the sky. Try it.</p>
+<div class="stairs"><button class="door" id="go" aria-label="Open the door"><span>EXIT</span></button><i style="width:180px"></i><i style="width:230px"></i><i style="width:280px"></i><i style="width:330px"></i></div></main>
+<article id="gift" hidden>
+<header><div class="wrap"><h1>The Dad <em>&amp;</em> Scarlett Film Club</h1><p>Membership: two. Applications are closed.</p></div></header>
+<div class="wrap"><section><h2>The couch, but bigger</h2><p>My favorite thing about you coming home is that you find me, we put something on, and then we talk about it for longer than it lasted. So this year I'm coming to you.</p>
+<p style="margin-top:14px">We're both getting memberships to the little independent cinema downtown. All year long, I drive over, we see a movie, we get food, and we take the whole thing apart.</p></section></div>
+<div class="first"><div class="wrap"><section><h2>First up: <em>The Truman Show</em></h2><p>On the big screen in January, with a panel of researchers afterward. A man starts to suspect his entire life is staged. For two people who loved <i>Severance</i>, this is practically homework.</p></section></div></div>
+<div class="wrap"><section><h2>Club rules</h2><ul class="rules">
+<li><b>We take turns picking.</b> No vetoes. Mild complaining is allowed.</li>
+<li><b>Dinner or dessert after, every time.</b> Dad's treat.</li>
+<li><b>Theories are mandatory.</b> Bad ones count.</li>
+<li><b>No watching ahead.</b> This applies to our shows, too. I'll know.</li></ul></section></div>
+<div class="big"><div class="wrap"><section><h2>The big night: <em>Maybe Happy Ending</em></h2><p>In April, you come to me. Dinner, then the Tony winner for Best Musical at the Fox. Two retired robots, across the hall from each other, work out what memory and love are for. Bring theories. Possibly tissues.</p></section></div></div>
+<div class="foot"><div class="wrap"><p>Of all the people in the world to watch something with, I'd pick you.<br>Merry Christmas. Love, Dad</p></div></div>
+</article>
+<script src="../assets/gift.js"></script><script>go.onclick=()=>{go.disabled=true;go.classList.add('open');[261.6,329.6,392,523.3,659.3].forEach((f,i)=>tone(f,f,1.4,'sine',.07,i*.22));openGift(['#8fd0f0','#fff','#c33d2e','#4f9fd6'],1900)}</script></body></html>

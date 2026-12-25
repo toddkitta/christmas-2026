@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>For Roman</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:ital,wght@0,700;1,800&display=swap">
+<link rel="stylesheet" href="../assets/base.css">
+<style>
+body{background:#0b1430;color:#eaf1ff;font:400 18px/1.6 Barlow,sans-serif}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-style:italic;text-transform:uppercase}
+#cover{background:linear-gradient(115deg,#0d3fbf 0 49.7%,#ff6a13 50%)}
+#cover h1{font-size:clamp(3rem,14vw,6rem)}
+.gauge{width:min(80vw,330px);margin:14px 0 6px;display:block}
+#needle{transform-origin:150px 150px;transform:rotate(-120deg);transition:transform .25s ease-out}
+.go{width:138px;height:138px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#f4433a,#a30f12);border:7px solid #f3f5fa;box-shadow:0 0 0 7px #0b1430,0 14px 34px #0008;font:700 1.35rem/1.05 'Barlow Condensed',sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+.go:active{transform:scale(.96)}
+.hint{margin-top:22px;background:#0b1430;padding:6px 16px;font-weight:600}
+header{padding:56px 0 64px;background:linear-gradient(115deg,#0d3fbf 0 76%,#ff6a13 76.3%)}
+header h1{font-size:clamp(3.8rem,19vw,8rem);line-height:.84}
+header p{font-size:1.25rem;margin-top:22px;max-width:19ch;font-weight:500}
+section{padding:56px 0 0}h2{font-size:clamp(2.2rem,9vw,3.4rem);margin-bottom:14px}
+.kick{background:#ff6a13;color:#0b1430;padding:32px 28px;margin-top:56px;clip-path:polygon(0 0,100% 0,100% 88%,94% 100%,0 100%)}
+.kick p{font-weight:500}
+.road{position:relative;padding:0;list-style:none;margin-top:26px}
+.road:before{content:"";position:absolute;left:0;top:0;bottom:0;width:48px;background:repeating-linear-gradient(#ffd23f 0 22px,transparent 22px 44px) center/4px 100% no-repeat,#252f4d}
+.road li{position:relative}
+.road label{display:block;padding:16px 0 16px 72px;cursor:pointer}
+.road input{position:absolute;left:9px;top:19px;width:30px;height:30px;accent-color:#ff6a13;margin:0}
+.road h3{font-size:1.65rem}.road span{color:#b9c8ec}
+.road input:checked~h3{color:#ff8b45}
+.end{background:#ffd23f;color:#0b1430;margin-top:60px;padding:54px 0 62px}
+.end p{font-weight:500;font-size:1.15rem}.sign{margin-top:22px}
+</style></head><body>
+<main id="cover"><h1>For Roman</h1>
+<svg class="gauge" viewBox="0 0 300 220" aria-hidden="true"><circle cx="150" cy="150" r="138" fill="#0b1430"/><path d="M46 210A120 120 0 1 1 254 210" fill="none" stroke="#eaf1ff" stroke-width="10" stroke-dasharray="3 22"/><path d="M243 74A120 120 0 0 1 254 210" fill="none" stroke="#f4433a" stroke-width="10"/><g id="needle"><path d="M146 150L150 44L154 150Z" fill="#ff6a13"/></g><circle cx="150" cy="150" r="14" fill="#eaf1ff"/></svg>
+<button class="go" id="go">HOLD<br>TO START</button><p class="hint" id="hint" aria-live="polite">Press and hold</p></main>
+<article id="gift" hidden>
+<header><div class="wrap"><h1>You're driving</h1><p>The driver's seat is yours. I'm teaching you to drive, starting now.</p></div></header>
+<div class="wrap">
+<div class="kick"><h2>First, we race</h2><p>You, me and two of your friends in high-speed go-karts, then all of us at a table with way too much food. I will not be letting you win.</p></div>
+<section><h2>Then, the missions</h2><p>Each drive has one new skill and one good reason to go. Check them off as you clear them.</p>
+<ul class="road">
+<li><label><input type="checkbox"><h3>Parking lot</h3><span>Start, stop, turn, repeat. Reward: frozen custard.</span></label></li>
+<li><label><input type="checkbox"><h3>Neighborhood</h3><span>Stop signs, kids, dogs, mailboxes. All of them survive.</span></label></li>
+<li><label><input type="checkbox"><h3>Back roads</h3><span>Curves and hills out through wine country to a river overlook.</span></label></li>
+<li><label><input type="checkbox"><h3>Parallel park</h3><span>The final boss of the driving test. We beat it early.</span></label></li>
+<li><label><input type="checkbox"><h3>Highway</h3><span>Merge like you mean it. Destination: a store full of gaming PCs.</span></label></li>
+<li><label><input type="checkbox"><h3>Rain</h3><span>Slow hands, long gaps, then an arcade until it clears.</span></label></li>
+<li><label><input type="checkbox"><h3>Night</h3><span>Headlights, dark roads and somewhere you can see the stars.</span></label></li>
+<li><label><input type="checkbox"><h3>City</h3><span>Real traffic, real patience, real root beer.</span></label></li>
+<li><label><input type="checkbox"><h3>The road trip</h3><span>Hours at the wheel to an arcade where one price plays everything all night. You drive. You pick the music.</span></label></li>
+</ul></section></div>
+<div class="end"><div class="wrap"><h2>The finish line</h2><p>40 hours of practice, 10 of them at night, then your license. That's 40 hours with you in the front seat next to me, which is the part I'm most excited about.</p><p class="sign">Merry Christmas. Love, Dad</p></div></div>
+</article>
+<script src="../assets/gift.js"></script><script>
+remember('roman26-');let v=0,held=false,done=false;
+const set=()=>needle.style.transform=`rotate(${-120+v*2.4}deg)`;
+const down=e=>{if(e.key&&e.key!==' '&&e.key!=='Enter')return;e.preventDefault();if(held||done)return;held=true;audio();hint.textContent='Keep holding';tone(45,190,1.9,'sawtooth',.09)};
+const up=()=>{held=false;if(!done)hint.textContent='Press and hold'};
+go.addEventListener('pointerdown',down);go.addEventListener('keydown',down);addEventListener('pointerup',up);addEventListener('pointercancel',up);go.addEventListener('keyup',up);go.addEventListener('contextmenu',e=>e.preventDefault());
+setInterval(()=>{if(done)return;v=Math.max(0,Math.min(100,v+(held?3:-5)));set();if(v>=100){done=true;hint.textContent='Go!';openGift(['#0d3fbf','#ff6a13','#ffd23f','#fff'],350)}},50);
+</script></body></html>
