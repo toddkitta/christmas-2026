@@ -34,10 +34,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 <button id="act" class="off">Hold to sail</button>
 <button id="next" hidden>Next</button>
 <section id="plain" hidden><div><h1>Scarlett,</h1>
-<p>I got you a year's membership at the little movie theater in your town.</p>
-<p>I'll drive over and we'll take turns picking the movie. Then we eat and talk about it, like we always do.</p>
-<p>First one's in January. <em>The Truman Show</em>.</p>
-<p>In April you come to me, and we're going to the Fox to see <em>Maybe Happy Ending</em>.</p>
+<p>I'm getting us both memberships to Ragtag.</p>
+<p>I'll come to Columbia and we'll take turns picking the movie. Dinner's on me, before or after.</p>
+<p>First one's in January. <em>The Truman Show</em>. Let's stay for the panel after.</p>
+<p>Merry Christmas, Scarlett.</p>
 <p>Love, Dad</p></div></section>
 <noscript><style>#plain[hidden]{display:block!important}#name,#act{display:none}</style></noscript>
 <script>
@@ -154,7 +154,7 @@ function seaCam(dt,now){const b=boat.position,bob=calm?0:Math.sin(now/900)*.09,p
   else{const dp=door.getWorldPosition(V(0,0,0)),n=V(Math.sin(door.rotation.y),0,Math.cos(door.rotation.y)),e=dp.clone().addScaledVector(n,4.6).setY(DY+1.7),f=dp.clone().addScaledVector(n,.35).setY(DY+1.5),k=ss(tm/2.4),j=ss((tm-2.1)/1.7);cp.copy(a).lerp(e,k).lerp(f,j);lk.copy(t).lerp(dp.clone().setY(DY+1.35),k);if(j>0)lk.addScaledVector(n,-j*3);cam.position.copy(cp);cam.lookAt(lk);leaf.rotation.y=-ss((tm-1.1)/1.5)*1.75;glow.intensity=ss((tm-1.3)/1)*1.6}}
  if(shake>0){shake=Math.max(0,shake-dt*1.3);cam.position.x+=(R()-.5)*.5*shake*shake;cam.position.y+=(R()-.5)*.5*shake*shake}}
 /* the film */
-const LINES=["Scarlett,","I got you a year's membership at the little movie theater in your town.","I'll drive over and we'll take turns picking the movie.","Then we eat and talk about it, like we always do.","First one's in January.<br><em>The Truman Show</em>","In April you come to me.<br>We're going to the Fox to see <em>Maybe Happy Ending</em>.","Love, Dad"];let li=-1,ft=0;
+const LINES=["Scarlett,","I'm getting us both memberships to Ragtag.","I'll come to Columbia and we'll take turns picking the movie.","Dinner's on me, before or after.","First one's in January.<br><em>The Truman Show</em>","Let's stay for the panel after.","Merry Christmas, Scarlett.<br>Love, Dad"];let li=-1,ft=0;
 const film=$('film'),line=$('line'),nx=$('next');
 function next(){if(ft>0)return;li=(li+1)%LINES.length;ft=.5;line.style.opacity=0;burst(1800,.05,.12,3,'bandpass');setTimeout(()=>{line.innerHTML=LINES[li];line.style.opacity=1;nx.textContent=li==LINES.length-1?'Watch it again':'Next'},calm||li==0?0:380)}
 nx.onclick=next;
