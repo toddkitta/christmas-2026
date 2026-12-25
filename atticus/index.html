@@ -60,7 +60,6 @@ setTimeout(()=>{if(!window.ready)showGift()},12000);document.getElementById('aga
 import * as T from 'three';
 const $=q=>document.querySelector(q),B=document.body,R=Math.random,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(matchMedia('(pointer:fine)').matches)$('#how').textContent='Hold the mouse to shoot, or arrows and space';
 const r=new T.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));B.prepend(r.domElement);
 const sc=new T.Scene(),cam=new T.PerspectiveCamera(70,1,.1,200);sc.background=new T.Color(0x2a1a6e);sc.fog=new T.Fog(0x2a1a6e,24,74);sc.add(cam);
 let W,H;const size=()=>{W=innerWidth;H=innerHeight;r.setSize(W,H);cam.aspect=W/H;cam.fov=W<H?72:56;cam.updateProjectionMatrix();placeGun&&placeGun()};
