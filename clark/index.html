@@ -1,46 +1,179 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>For Clark</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Gochi+Hand&display=swap">
-<link rel="stylesheet" href="../assets/base.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Clark</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Rubik:wght@500;700&display=swap">
 <style>
-body{background:#f7f9f4 linear-gradient(#b8d8e8 1px,transparent 1px) 0 0/100% 28px,#f7f9f4;background-blend-mode:multiply;color:#16302b;font:500 18px/1.6 'Bricolage Grotesque',sans-serif}
-h1,h2{font-weight:800;letter-spacing:-.02em}.hand{font-family:'Gochi Hand',cursive}
-#cover{background:#12463e;color:#eafff4}
-#cover h1{font-size:clamp(3rem,14vw,5.4rem)}#cover p{max-width:23em;margin-top:12px;font-size:1.12rem}
-.bulbs{display:flex;gap:10px;margin:36px 0 18px}
-.bulbs button{width:46px;padding:0}.bulbs svg{width:100%;display:block;overflow:visible}
-.bulbs .g{fill:#0b2f29;stroke:#8fc7b5;stroke-width:3;transition:fill .15s}.on .g{fill:#ffe14d;stroke:#fff6c0;filter:drop-shadow(0 0 9px #ffe14d)}
-.skip{text-decoration:underline;padding:12px;margin-top:8px}
-header{background:#ffe14d;padding:60px 0;border-bottom:6px solid #16302b}
-header h1{font-size:clamp(4rem,21vw,9rem);line-height:.86}header p{font-size:1.3rem;margin-top:20px;max-width:29ch}
-section{padding:56px 0 0}h2{font-size:clamp(2.1rem,8.5vw,3.1rem);margin-bottom:12px}
-.steps{list-style:none;padding:0;margin-top:20px}.steps li{padding:16px 0 16px 20px;border-left:7px solid #ff6b4a;margin-bottom:14px;background:#fff}
-.steps b{display:block;font-size:1.2rem}
-.q{background:#12463e;color:#eafff4;margin-top:60px;padding:54px 0}.q button{display:block;width:100%;text-align:left;font-family:'Gochi Hand',cursive;font-size:1.75rem;line-height:1.2;padding:20px 0;min-height:5.2em}
-.next{display:inline-block!important;width:auto!important;min-height:0!important;background:#ffe14d;color:#16302b;font:800 1.05rem 'Bricolage Grotesque',sans-serif!important;padding:14px 24px!important;border-radius:8px}
-.end{padding:58px 0 90px}.end p{font-size:1.2rem}.end .hand{font-size:1.9rem;line-height:1.25;margin-top:20px}
-</style></head><body>
-<main id="cover"><h1>For Clark</h1><p>Turn on all six lights. Each one does more than you'd think.</p><div class="bulbs" id="b"></div><p id="say" aria-live="polite">What's the pattern?</p><button class="skip" id="skip" hidden>Open it anyway</button></main>
-<article id="gift" hidden>
-<header><div class="wrap"><h1>Clark's Lab</h1><p>Now open. Chief scientist: you. Lab assistant: me.</p></div></header>
-<div class="wrap"><section><h2>A new mystery every month</h2><p>For six months, a package shows up with your name on it. Just yours. Inside is something to build, test, break or figure out. You won't know what it is until you open it.</p></section>
-<section><h2>How the lab works</h2><ol class="steps">
-<li><b>Open it</b>Guess what it does before you read anything.</li>
-<li><b>Build it with me</b>Or start without me if you can't stand waiting. I'd understand.</li>
-<li><b>Ask everything</b>Every question you can think of. If I don't know, we find out together.</li>
-<li><b>Write it down</b>Real scientists keep a lab notebook. Yours gets sketches, ideas and things that went wrong.</li></ol></section>
-<section><h2>First field trip: Jupiter</h2><p>One clear night this winter, we'll go look at Jupiter through a real observatory telescope that's more than 150 years old. Bring your hardest questions for the person running it.</p></section></div>
-<div class="q"><div class="wrap"><h2>Questions to get us started</h2><button id="qq" aria-live="polite">If you fell into a tunnel through the whole Earth, where would you stop?</button><button class="next" id="nx">Another one</button></div></div>
-<div class="end"><div class="wrap"><p>This year you taught yourself piano. You saw someone rollerblade and just decided to do it. You ask me things I have to go look up. I love the way your brain works, and I want to see what it does next.</p><p class="hand">Never stop asking me why.<br>Merry Christmas. Love, Dad</p></div></div>
-</article>
-<script src="../assets/gift.js"></script><script>
-// Each bulb flips itself and its neighbors. Start = solved board with bulbs 1, 3 and 4 pressed.
-const s=[1,1,1,1,1,1];let taps=0,won=false;const flip=i=>[i-1,i,i+1].forEach(j=>{if(j in s)s[j]^=1});[0,2,3].forEach(flip);
-const btn=s.map((_,i)=>{const e=document.createElement('button');e.innerHTML='<svg viewBox="0 0 50 78"><path class="g" d="M25 3a22 22 0 0 0-12 40q4 4 4 11h16q0-7 4-11A22 22 0 0 0 25 3z"/><path d="M17 58h16M18 65h14M21 72h8" stroke="#8fc7b5" stroke-width="4"/></svg>';e.onclick=()=>{if(won)return;taps++;flip(i);tone(300+i*70,300+i*70,.14,'sine',.12);draw()};b.append(e);return e});
-function draw(){btn.forEach((e,i)=>{e.className=s[i]?'on':'';e.setAttribute('aria-label',`Light ${i+1}, ${s[i]?'on':'off'}`)});
-if(s.every(Boolean)){won=true;say.textContent='You figured it out!';[392,494,587,784].forEach((f,i)=>tone(f,f,.5,'sine',.12,i*.13));go()}
-else if(taps>=10){say.textContent='Hint: each switch flips its neighbors too. The answer only needs three taps from the start.';skip.hidden=false}}
-const go=()=>openGift(['#ffe14d','#ff6b4a','#12463e','#7fd3c0'],1100);skip.onclick=go;draw();
-const Q=['If you fell into a tunnel through the whole Earth, where would you stop?','Why can you hear around a corner but not see around one?','If space is a vacuum, how does the Sun heat us up?','Why do a piano and a guitar sound different on the same note?','When you rollerblade, what is actually pushing you forward?','Could a Minecraft computer ever run Minecraft?','If you traveled at the speed of light and turned on a flashlight, what would you see?'];let k=0;nx.onclick=()=>{qq.textContent=Q[++k%Q.length]};qq.onclick=nx.onclick;
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:#3a2415;overscroll-behavior:none}
+body{font:500 16px/1.3 Rubik,sans-serif;color:#f3efe2;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #ffe14d;outline-offset:2px}
+/* ---- bench */
+#bench{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s;
+ background:repeating-linear-gradient(0deg,#0000 0 118px,#1a0e07 118px 121px),repeating-linear-gradient(1.2deg,#0000 0 9px,#2a170b55 9px 10px,#0000 10px 23px),linear-gradient(100deg,#7c4f2b,#94613a 40%,#6f4524)}
+#mat{position:relative;width:min(100vw - 20px,600px,72svh);height:min(100svh - 24px,900px);border-radius:14px;box-shadow:0 14px 34px #0009,inset 0 0 0 2px #2c7b6b;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 8px 10px;
+ background:linear-gradient(#ffffff14 1px,#0000 1px) 0 0/100% 26px,linear-gradient(90deg,#ffffff14 1px,#0000 1px) 0 0/26px 100%,linear-gradient(#ffffff1c 1px,#0000 1px) 0 0/100% 130px,linear-gradient(90deg,#ffffff1c 1px,#0000 1px) 0 0/130px 100%,#12463e}
+.tape{font:400 2rem/1.05 'Gochi Hand',cursive;color:#2a2110;background:#eadfb9;padding:9px 20px 7px;transform:rotate(-1.4deg);box-shadow:0 2px 4px #0006;clip-path:polygon(0 6%,2% 0,100% 0,98.5% 40%,100% 100%,1.5% 100%,0 55%);text-align:center}
+#rig{flex:1;min-height:0;width:100%;display:block;overflow:visible}
+.w{fill:none;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 3px 2px #0007)}.w.hot{stroke-width:6.5;filter:drop-shadow(0 0 7px #fff)}
+.glass{fill:#cfe5df22;stroke:#b9d6cf;stroke-width:2}.fil{fill:none;stroke:#7d6a4c;stroke-width:2}.halo{opacity:0;transition:opacity .14s}
+.on .glass{fill:url(#lit);stroke:#fff6c0}.on .fil{stroke:#fffdf0;stroke-width:3}.on .halo{opacity:1}
+.sw{cursor:pointer;outline:none}.sw .bat{transition:transform .13s}.sw.up .bat{transform:scaleY(-1)}
+.sw .ring{fill:none;stroke:#ffe14d;stroke-width:4;opacity:0}.sw:focus-visible .ring,.sw.tip .ring{opacity:1}.sw.tip .ring{animation:p .7s ease-in-out infinite alternate}@keyframes p{to{opacity:.25}}
+#say{min-height:2.6em;display:flex;align-items:center;text-align:center;max-width:22em;padding:0 10px;font-size:1.05rem}
+.row{display:flex;gap:10px}.sm{padding:11px 18px;border-radius:9px;background:#0b2f29;box-shadow:inset 0 0 0 2px #2c7b6b}
+/* ---- lab */
+#lab{position:fixed;inset:0;display:flex;flex-direction:column;background:#6f4524}
+#view{flex:1;min-height:0;position:relative}#view canvas{position:absolute;inset:0;display:block}
+#goal{position:absolute;z-index:1;left:14px;top:14px;right:14px;pointer-events:none}#goal span{display:inline-block;font-size:1.65rem;text-align:left}
+#pad{background:#1b2422;padding:12px 12px max(12px,env(safe-area-inset-bottom));box-shadow:0 -8px 24px #0008;display:flex;flex-direction:column;gap:10px}
+#msg{min-height:1.35em;text-align:center;color:#ffe14d;font-size:1.05rem}
+#prog{display:flex;gap:6px;align-items:center;background:#0e1413;border-radius:12px;padding:8px;min-height:66px;flex-wrap:wrap}
+.slot{flex:1 1 0;min-width:44px;max-width:92px;height:50px;border-radius:9px;border:2px dashed #45524e}
+.blk{border-radius:9px;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:inset 0 -4px #0004,inset 0 2px #fff4}
+.blk svg{width:24px;height:24px;flex:none;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#prog .blk{flex:1 1 0;min-width:44px;max-width:92px;height:50px;border:0}#prog .blk.run{box-shadow:0 0 0 4px #fff,0 0 18px #fff;transform:translateY(-3px)}
+#loop{font-size:.86rem;color:#a9bdb6;display:flex;align-items:center;gap:4px;padding:0 4px}#loop svg{width:22px;height:22px;stroke:#ffe14d;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#blocks .blk{height:52px;font-size:.98rem}#blocks .blk:active{transform:translateY(2px)}
+.move{background:#2a6fdb}.turn{background:#8a4fd0}.act{background:#d2602a}
+#ctl{display:grid;grid-template-columns:1fr 1fr 2fr;gap:8px}#ctl button{height:52px;border-radius:10px;background:#33403c;font-weight:700}#ctl #run{background:#ffe14d;color:#1b2422;font-size:1.2rem}#ctl button:disabled,#blocks button:disabled{opacity:.45;cursor:default}
+#skip2{align-self:center;color:#a9bdb6;text-decoration:underline;padding:5px 12px}
+@media(min-width:820px) and (min-height:480px){#lab{flex-direction:row}#pad{width:400px;justify-content:center;gap:16px;box-shadow:-8px 0 24px #0008;padding:24px}#blocks{grid-template-columns:1fr 1fr}#blocks .blk{height:60px}}
+@media(max-height:640px) and (max-width:819px){#blocks .blk,#ctl button{height:42px}#prog{min-height:54px;padding:5px}.slot,#prog .blk{height:42px}#pad{gap:6px;padding-top:7px}}
+/* ---- note */
+#gift{position:fixed;z-index:5;left:50%;bottom:0;width:min(100%,560px);max-height:100%;overflow:auto;transform:translate(-50%,108%);visibility:hidden;transition:transform .8s cubic-bezier(.2,.9,.3,1),visibility 0s .8s;color:#1b2a4a;padding:34px 26px max(28px,env(safe-area-inset-bottom)) 30px;user-select:text;-webkit-user-select:text;box-shadow:0 -10px 50px #000a;
+ background:linear-gradient(#9cc3d855 1px,#0000 1px) 0 0/100% 20px,linear-gradient(90deg,#9cc3d855 1px,#0000 1px) 0 0/20px 100%,#fdfcf6}
+#gift.in{transform:translate(-50%,0);visibility:visible;transition:transform .8s cubic-bezier(.2,.9,.3,1)}
+#gift h1{font:400 3.1rem/1 'Gochi Hand',cursive;outline:0;margin-bottom:16px}#gift p{font:400 1.62rem/1.24 'Gochi Hand',cursive;margin-bottom:15px}
+#more{background:#12463e;color:#fff;font-weight:700;padding:14px 22px;border-radius:9px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head><body>
+<main id="bench"><div id="mat"><h2 class="tape">Clark, get all six on.</h2>
+<svg id="rig" viewBox="0 0 390 500" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Six lights wired to six switches"><defs>
+<radialGradient id="lit"><stop offset="0" stop-color="#fffef0"/><stop offset=".55" stop-color="#ffe14d"/><stop offset="1" stop-color="#ffb81f"/></radialGradient><radialGradient id="hal"><stop offset="0" stop-color="#ffe14dcc"/><stop offset="1" stop-color="#ffe14d00"/></radialGradient>
+<linearGradient id="met" x2="1"><stop offset="0" stop-color="#777"/><stop offset=".35" stop-color="#f4f4f0"/><stop offset=".7" stop-color="#9a9a96"/><stop offset="1" stop-color="#555"/></linearGradient><linearGradient id="brs" x2="1"><stop offset="0" stop-color="#7a5a1c"/><stop offset=".4" stop-color="#f3d67d"/><stop offset="1" stop-color="#7a5a1c"/></linearGradient></defs></svg>
+<p id="say" aria-live="polite">Look where the wires go.</p><div class="row"><button class="sm" id="hint1">Hint</button><button class="sm" id="skip1">Skip this</button></div></div></main>
+<div id="lab" hidden><div id="view"><div id="goal"><span class="tape" id="gtext"></span></div></div>
+<div id="pad"><p id="msg" aria-live="polite"></p><div id="prog" role="group" aria-label="Your program"></div><div id="blocks" role="group" aria-label="Blocks"></div>
+<div id="ctl"><button id="clear">Clear</button><button id="hint2">Hint</button><button id="run">Run it</button></div><button id="skip2">Skip to the gift</button></div></div>
+<section id="gift" inert aria-labelledby="gh"><h1 id="gh">Clark,</h1>
+<p>We're going to build robots. Real ones.</p>
+<p>It's called Hack Pack. A new robot comes in the mail every other month, three of them. You and I build each one together.</p>
+<p>Then you get into the code and change what it does.</p>
+<p>Love, Dad</p><button id="more" hidden>Play with this one some more</button></section>
+<noscript><style>#gift{transform:translate(-50%,0)!important;visibility:visible!important}</style></noscript>
+<script>
+const $=q=>document.querySelector(q),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ac;function tone(a,b,d,ty='sine',v=.1,w=0){try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+w;o.type=ty;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+let robotReady=false;
+function showGift(){const g=$('#gift');if(g.classList.contains('in'))return;g.inert=false;g.classList.add('in');$('#bench').inert=true;$('#lab').inert=true;$('#more').hidden=!robotReady;const h=$('#gh');h.tabIndex=-1;h.focus({preventScroll:true})}
+// ---- six lights. Each switch flips its own light and the ones beside it. Starts the way his card is printed.
+const S=[0,0,1,0,1,1],C=['#e5412f','#f08a24','#f2d43a','#49b85c','#3d8fe0','#e9e6dc'],X=i=>40+62*i,NS='http://www.w3.org/2000/svg';let solved=false,taps=0,hints=0;
+{const near=i=>[i-1,i,i+1].filter(j=>j>=0&&j<6);let h='';
+ h+=`<g><rect x="12" y="136" width="366" height="26" rx="4" fill="#e9e4d3"/><rect x="12" y="136" width="366" height="5" fill="#fff"/>${Array.from({length:34},(_,k)=>`<circle cx="${22+k*10.5}" cy="153" r="1.7" fill="#3b382f"/>`).join('')}</g>`;
+ for(let i=0;i<6;i++)for(const j of near(i)){const d=(i-j)*11,a=X(i)+(j-i)*9,b=X(j)+d;h+=`<path class="w w${i}" stroke="${C[i]}" d="M${a} 372C${a} ${300-i*6} ${b} ${262-i*7} ${b} 158"/>`}
+ for(let i=0;i<6;i++)h+=`<g class="bulb" id="l${i}" transform="translate(${X(i)} 0)"><circle class="halo" cy="66" r="62" fill="url(#hal)"/><path class="glass" d="M0 26a29 29 0 0 0-17 52q6 6 6 15h22q0-9 6-15A29 29 0 0 0 0 26z"/><path class="fil" d="M-6 93V70l-5-14 6 7 5-8 5 8 6-7-5 14v23"/><path d="M-14 44a20 20 0 0 1 9-10" stroke="#fff9" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-12 93h24v32q-12 9-24 0z" fill="url(#brs)"/><path d="M-12 101l24 4M-12 109l24 4M-12 117l24 4" stroke="#5a4214" stroke-width="2"/><rect x="-17" y="125" width="34" height="14" rx="3" fill="#1d1d1b"/></g>`;
+ h+='<rect x="8" y="366" width="374" height="126" rx="9" fill="#262b2a" stroke="#0c0e0e" stroke-width="2"/><rect x="10" y="368" width="370" height="4" rx="2" fill="#56605d"/>'+[[18,376],[372,376],[18,482],[372,482]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="url(#met)"/><path d="M${p[0]-3} ${p[1]}h6" stroke="#333"/>`).join('');
+ for(let i=0;i<6;i++)h+=`<g class="sw" id="s${i}" tabindex="0" role="button" transform="translate(${X(i)} 428)"><rect x="-31" y="-58" width="62" height="118" fill="#0000"/><rect class="ring" x="-28" y="-50" width="56" height="102" rx="9"/><path d="M-19 0L-9.5-17h19L19 0 9.5 17h-19z" fill="url(#met)" stroke="#333"/><circle r="11" fill="#1a1a1a"/><g class="bat"><path d="M-5 0L-8.5 30a8.5 8.5 0 0 0 17 0L5 0z" fill="url(#met)" stroke="#444"/></g><circle cy="-37" r="6" fill="${C[i]}"/></g>`;
+ $('#rig').insertAdjacentHTML('beforeend',h)
+}
+function solve(st){let best=null;for(let m=0;m<64;m++){const t=[...st];for(let i=0;i<6;i++)if(m>>i&1)for(const j of[i-1,i,i+1])if(j>=0&&j<6)t[j]^=1;if(t.every(Boolean)){const a=[0,1,2,3,4,5].filter(i=>m>>i&1);if(!best||a.length<best.length)best=a}}return best}
+function paint(){for(let i=0;i<6;i++){$('#l'+i).classList.toggle('on',!!S[i]);$('#s'+i).setAttribute('aria-label',`Switch ${i+1}. Light ${i+1} is ${S[i]?'on':'off'}`)}}
+function flip(i){if(solved)return;taps++;$('#s'+i).classList.toggle('up');document.querySelectorAll('.tip').forEach(e=>e.classList.remove('tip'));for(const j of[i-1,i,i+1])if(j>=0&&j<6)S[j]^=1;tone(1500,500,.035,'square',.09);tone(180+i*20,120,.07,'triangle',.18);
+ document.querySelectorAll('.w'+i).forEach(w=>{w.classList.add('hot');setTimeout(()=>w.classList.remove('hot'),380)});paint();
+ if(S.every(Boolean))win();else if(taps==4)$('#say').textContent='Each switch does more than one light.';else if(taps==12)$('#say').textContent="Stuck? Hint shows you which switch is next."}
+function win(){solved=true;$('#say').textContent='You got it. Something just turned on...';document.querySelectorAll('.w').forEach(w=>w.classList.add('hot'));[392,494,587,784].forEach((f,i)=>tone(f,f,.4,'triangle',.16,i*.12));setTimeout(enter,calm?500:1700)}
+for(let i=0;i<6;i++){const e=$('#s'+i);e.onclick=()=>flip(i);e.onkeydown=k=>{if(k.key=='Enter'||k.key==' '){k.preventDefault();flip(i)}}}
+$('#hint1').onclick=()=>{if(solved)return;const a=solve(S);hints++;document.querySelectorAll('.tip').forEach(e=>e.classList.remove('tip'));$('#s'+a[0]).classList.add('tip');$('#say').textContent=a.length==1?'One more. That one.':`Try that one. Then ${a.length-1} more to go.`};
+$('#skip1').onclick=()=>{if(solved)return;S.fill(1);paint();win()};paint();
+// ---- move on to the robot. If 3D can't load on this phone, go straight to the note.
+let boot;const three=new Promise(r=>boot=r);
+async function enter(){const f=await Promise.race([three,new Promise(r=>setTimeout(()=>r(null),7000))]);if(!f)return showGift();try{$('#lab').hidden=false;f();robotReady=true;$('#bench').style.opacity=0;$('#bench').inert=true;setTimeout(()=>$('#bench').hidden=true,calm?0:650)}catch(e){console.warn(e);$('#lab').hidden=true;$('#bench').style.opacity=1;$('#bench').hidden=false;showGift()}}
+</script>
+<script type="module">
+let T;try{T=await import('three')}catch(e){boot(null)}
+if(T)boot(start);
+function start(){
+const r=new T.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.15;
+const V=$('#view');V.prepend(r.domElement);r.domElement.setAttribute('aria-hidden','true');
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.1,200);sc.background=new T.Color(0x2b1a0f);sc.fog=new T.Fog(0x2b1a0f,30,60);
+const M=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.6,...o});
+const add=(g,m,x=0,y=0,z=0,p=sc)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o},box=(w,h,d,m,...a)=>add(new T.BoxGeometry(w,h,d),m,...a),cyl=(a,b,h,m,...p)=>add(new T.CylinderGeometry(a,b,h,28),m,...p);
+sc.add(new T.HemisphereLight(0xfff1dc,0x4a3322,1.1));const key=new T.SpotLight(0xffe2b4,620,50,.62,.6,1.8);key.position.set(-7,15,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.bias=-.0006;key.shadow.radius=5;sc.add(key,key.target);const fill=new T.DirectionalLight(0x9fc4ff,.7);fill.position.set(8,7,8);sc.add(fill);
+const cv=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
+// bench + mat, 5 by 5 squares, 2 units each
+const wood=cv(1024,1024,x=>{x.fillStyle='#8d5b34';x.fillRect(0,0,1024,1024);for(let i=0;i<260;i++){x.strokeStyle=`rgba(${i%2?'50,26,10':'190,130,80'},${.06+Math.random()*.16})`;x.lineWidth=1+Math.random()*3;const y=Math.random()*1024;x.beginPath();x.moveTo(0,y);x.bezierCurveTo(300,y+Math.random()*24-12,700,y+Math.random()*24-12,1024,y);x.stroke()}x.fillStyle='#2a1509';for(const y of[0,340,682])x.fillRect(0,y,1024,5)});
+const fl=add(new T.PlaneGeometry(60,60),M(0xffffff,{map:wood,roughness:.75}));wood.wrapS=wood.wrapT=T.RepeatWrapping;wood.repeat.set(3,3);fl.rotation.x=-Math.PI/2;fl.position.y=-.2;
+const mt=cv(1024,1024,x=>{x.fillStyle='#17594d';x.fillRect(0,0,1024,1024);const c=1024/5;for(let i=0;i<5;i++)for(let j=0;j<5;j++){x.fillStyle=(i+j)%2?'#1b6557':'#154f45';x.fillRect(i*c,j*c,c,c)}x.strokeStyle='#8fd3bd44';for(let i=0;i<=25;i++){x.lineWidth=i%5?1:4;x.strokeStyle=i%5?'#8fd3bd33':'#b9ecd9aa';x.beginPath();x.moveTo(i*c/5,0);x.lineTo(i*c/5,1024);x.moveTo(0,i*c/5);x.lineTo(1024,i*c/5);x.stroke()}});
+box(10.9,.2,10.9,M(0x0e3831),0,-.12,0);const mp=add(new T.PlaneGeometry(10,10),M(0xffffff,{map:mt,roughness:.85}),0,-.005,0);mp.rotation.x=-Math.PI/2;
+const at=(c,w)=>[(c-2)*2,(w-2)*2];
+// clutter. The first two are in the way on purpose.
+{const g=new T.Group(),m=M(0xf2c12e,{roughness:.45});const a=add(new T.TorusGeometry(.56,.26,16,36),m,0,.3,0,g);a.rotation.x=Math.PI/2;const c=cyl(.6,.6,.5,M(0xb98d55,{side:2}),0,.3,0,g);c.geometry=new T.CylinderGeometry(.42,.42,.54,28,1,true);const[x,z]=at(0,2);g.position.set(x,0,z);sc.add(g)}
+{const g=new T.Group(),m=M(0xd8452e,{roughness:.3});cyl(.62,.55,1.35,m,0,.68,0,g);cyl(.54,.54,.05,M(0x2b160b,{roughness:.15}),0,1.34,0,g);const h=add(new T.TorusGeometry(.33,.09,12,24),m,.72,.72,0,g);h.castShadow=true;const[x,z]=at(3,3);g.position.set(x,0,z);g.rotation.y=-.7;sc.add(g)}
+{const g=new T.Group();const h=cyl(.34,.28,2.3,M(0xe07a1f),0,0,0,g);const s=cyl(.09,.09,3,M(0xc8ccd0,{metalness:.9,roughness:.25}),0,2.6,0,g);g.rotation.set(Math.PI/2,0,.5);g.position.set(6.6,.16,-1.5);sc.add(g)}
+for(let i=0;i<7;i++){const g=new T.Group();cyl(.13,.13,.55,M([0xd8c08a,0x7fb4d6][i%2]),0,0,0,g);[0x8a3b1e,0x111111,0xc22d1f].forEach((c,k)=>cyl(.137,.137,.06,M(c),0,.15-k*.13,0,g));cyl(.025,.025,1.7,M(0xcccccc,{metalness:.9,roughness:.3}),0,0,0,g);g.rotation.set(Math.PI/2,0,i*1.7);g.position.set(-6.3-(i*37%10)/9,0,-4+i*1.1);sc.add(g)}
+{const g=new T.Group();const p=cyl(.16,.16,4,M(0xf2b51d),0,0,0,g);p.geometry=new T.CylinderGeometry(.16,.16,4,6);const t=cyl(.16,.16,.5,M(0xe8c79a),0,2.25,0,g);t.geometry=new T.ConeGeometry(.16,.5,6);cyl(.17,.17,.4,M(0xe58b8b),0,-2.1,0,g);g.rotation.set(Math.PI/2,0,1.25);g.position.set(1,.05,6.5);sc.add(g)}
+// battery and box
+const bat=new T.Group();cyl(.42,.42,1.25,M(0x1d1f22,{roughness:.3}),0,.63,0,bat);cyl(.425,.425,.42,M(0xe29a2b,{metalness:.8,roughness:.25}),0,1.06,0,bat);cyl(.16,.16,.16,M(0xdddddd,{metalness:.9,roughness:.2}),0,1.34,0,bat);sc.add(bat);
+const kraft=M(0xc18a52,{roughness:.9}),bx=new T.Group(),flaps=[];box(1.7,.08,1.7,kraft,0,.04,0,bx);for(const[a,b,x,z]of[[1.7,.07,0,.82],[1.7,.07,0,-.82],[.07,1.7,.82,0],[-.07,1.7,-.82,0]])box(Math.abs(a),1.25,b,kraft,x,.66,z,bx);
+const lab=cv(512,300,x=>{x.fillStyle='#fffdf4';x.fillRect(0,0,512,300);x.fillStyle='#222';x.font='400 58px "Gochi Hand",cursive';x.fillText('to:',34,80);x.font='400 150px "Gochi Hand",cursive';x.fillText('Clark',80,205);for(let i=0;i<50;i++)x.fillRect(40+i*8.6,240,(i*7%5)+1.5,36)});add(new T.PlaneGeometry(1.2,.7),M(0xffffff,{map:lab,roughness:.9}),0,.68,.862,bx);
+for(const d of[-1,1]){const p=new T.Group();p.position.set(d*.85,1.29,0);box(.85,.06,1.7,kraft,-d*.425,0,0,p);bx.add(p);flaps.push([p,d])}const glow=new T.PointLight(0xffe14d,0,9,1.6);glow.position.y=1.2;bx.add(glow);bx.visible=false;sc.add(bx);
+// robot, looks toward -z
+const bot=new T.Group(),bod=new T.Group();bot.add(bod);sc.add(bot);const pt=M(0xf4f0e4,{roughness:.35}),tl=M(0x16a394,{roughness:.35}),dk=M(0x22282a,{roughness:.5}),stl=M(0xc9ced1,{metalness:.85,roughness:.28});
+const rb=(w,h,d,rad)=>{const s=new T.Shape(),a=w/2-rad,b=h/2-rad;s.absarc(a,b,rad,0,Math.PI/2);s.absarc(-a,b,rad,Math.PI/2,Math.PI);s.absarc(-a,-b,rad,Math.PI,Math.PI*1.5);s.absarc(a,-b,rad,Math.PI*1.5,Math.PI*2);const g=new T.ExtrudeGeometry(s,{depth:d-.12,bevelSize:.06,bevelThickness:.06,bevelSegments:4,curveSegments:8});g.translate(0,0,-(d-.12)/2);return g};
+const whl=[];for(const d of[-1,1]){const t=add(rb(1.25,.52,.3,.25),dk,d*.62,.31,0,bod);t.rotation.y=Math.PI/2;for(const z of[-.38,0,.38]){const w=cyl(.17,.17,.34,stl,d*.62,.3,z,bod);w.rotation.z=Math.PI/2;box(.36,.05,.2,dk,0,0,0,w).rotation.z=Math.PI/2;whl.push(w)}}
+add(rb(.98,.72,.86,.14),tl,0,.84,0,bod);add(rb(.56,.36,.1,.06),pt,0,.88,-.45,bod);[0xe5412f,0xffe14d,0x3d8fe0].forEach((c,i)=>add(new T.SphereGeometry(.055,12,10),M(c,{emissive:c,emissiveIntensity:.5}),-.16+i*.16,.9,-.52,bod));
+const head=new T.Group();head.position.y=1.32;bod.add(head);cyl(.13,.16,.24,stl,0,0,0,head);add(rb(1.12,.68,.72,.18),pt,0,.42,0,head);add(rb(.88,.44,.08,.14),dk,0,.42,-.38,head);
+const eyM=M(0x66f5ff,{emissive:0x33e0ff,emissiveIntensity:2.2}),eyes=[-.2,.2].map(x=>add(new T.SphereGeometry(.105,18,14),eyM,x,.45,-.42,head));cyl(.025,.025,.42,stl,.3,.95,0,head);const tipM=M(0xe5412f,{emissive:0xe5412f,emissiveIntensity:.7});add(new T.SphereGeometry(.09,16,12),tipM,.3,1.18,0,head);
+for(const d of[-1,1]){const a=cyl(.07,.07,.5,stl,d*.62,.84,-.12,bod);a.rotation.x=1;add(new T.TorusGeometry(.12,.05,10,18,4.4),dk,d*.62,.7,-.38,bod).rotation.set(1.57,0,1.1)}
+[0xe5412f,0xffe14d].forEach((c,i)=>{const k=new T.CatmullRomCurve3([[.2+i*.1,1.05,.44],[.35+i*.1,1.2,.72],[.15+i*.1,1.5,.66],[.1+i*.12,1.7,.34]].map(p=>new T.Vector3(...p)));add(new T.TubeGeometry(k,20,.03,8),M(c),0,0,0,bod)});
+const lampL=new T.SpotLight(0xfff3b0,0,9,.5,.5,1);lampL.position.set(0,1.6,-.4);lampL.target.position.set(0,0,-4);bod.add(lampL,lampL.target);
+function size(){const w=V.clientWidth,h=V.clientHeight;if(!w||!h)return;r.setSize(w,h);cam.aspect=w/h;const f=Math.tan(cam.fov*Math.PI/360),d=Math.max(7/(f*cam.aspect),6.9/f);cam.position.set(d*.2,d*.75,d*.68);cam.lookAt(0,.3,h<w*1.05?-.1:-.6);sc.fog.near=d+10;sc.fog.far=d+34;cam.updateProjectionMatrix()}new ResizeObserver(size).observe(V);size();document.fonts.load('150px "Gochi Hand"').then(()=>0).catch(()=>0);
+// ---- blocks
+const I={f:'<path d="M12 20V5M5 11l7-7 7 7"/>',l:'<path d="M19 20v-6a5 5 0 0 0-5-5H5M10 4L5 9l5 5"/>',r:'<path d="M5 20v-6a5 5 0 0 1 5-5h9M14 4l5 5-5 5"/>',s:'<path d="M20 12a8 8 0 1 1-3-6.200M20 3v5h-5"/>',i:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5"/>',b:'<path d="M4 10v4h4l5 4V6L8 10zM17 9a4 4 0 0 1 0 6"/>'},BL={f:['Forward','move'],l:['Left','turn'],r:['Right','turn'],s:['Spin','act'],i:['Light','act'],b:['Beep','act']},ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+const LV=[{n:6,s:[2,4],g:[4,2],t:'Get him to the battery.',h:['Two squares up, then two squares over.','He has to turn before he can go over. I put in the first three.','There you go. Run it.'],a:['f','f','r','f','f']},
+ {n:4,s:[0,4],g:[3,1],loop:1,t:'Now the box. Only 4 blocks, but he repeats them.',h:['Think about stairs. Up, over, up, over.','After he goes over, he has to face up again. I put in the first three.','There you go. Run it.'],a:['f','r','f','l']},
+ {n:12,s:null,t:'Make him do whatever you want.',h:['No wrong answers on this one.'],a:[]}];
+let lv=0,P=[],busy=false,hn=0,c=2,w=4,hd=0,tok=0;const msg=t=>$('#msg').textContent=t;
+for(const k in BL){const b=document.createElement('button');b.className='blk '+BL[k][1];b.innerHTML=ico(k)+BL[k][0];b.onclick=()=>{if(busy)return;if(P.length>=LV[lv].n)return msg("That's all the room you have. Tap one to take it out.");P.push(k);tone(500+P.length*60,500+P.length*60,.07,'triangle',.12);msg('');draw()};$('#blocks').append(b)}
+function draw(run=-1){const p=$('#prog');p.innerHTML='';for(let i=0;i<LV[lv].n;i++){const k=P[i];if(!k){if(lv<2||i<=P.length||i<5){const s=document.createElement('i');s.className='slot';p.append(s)}continue}const b=document.createElement('button');b.className='blk '+BL[k][1]+(i==run?' run':'');b.innerHTML=ico(k);b.setAttribute('aria-label',`${i+1}. ${BL[k][0]}. Tap to remove`);b.onclick=()=>{if(busy)return;P.splice(i,1);msg('');draw()};p.append(b)}if(LV[lv].loop)p.insertAdjacentHTML('beforeend','<span id="loop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a7 7 0 0 1 12-4l3 3M19 4v6h-6M20 13a7 7 0 0 1-12 4l-3-3M5 20v-6h6"/></svg>again</span>')}
+function lock(b){busy=b;document.querySelectorAll('#blocks button,#clear,#hint2').forEach(e=>e.disabled=b);$('#run').textContent=b?'Stop':'Run it'}
+// ---- motion
+const tw=[];const go=(d,f,e=t=>t<.5?2*t*t:1-(2-2*t)**2/2)=>new Promise(q=>{if(calm)d=Math.min(d,.12);tw.push({t:0,d,f,e,q})});const ang=h=>-h*Math.PI/2;
+function place(a,b,h){[c,w]=[a,b];hd=h;const[x,z]=at(a,b);bot.position.set(x,0,z);bot.rotation.y=ang(h)}
+const DX=[0,1,0,-1],DZ=[-1,0,1,0],wall=(a,b)=>a<0||b<0||a>4||b>4||(a==0&&b==2)||(a==3&&b==3);
+async function act(k){const y0=bot.rotation.y;
+ if(k=='f'){const a=c+DX[hd],b=w+DZ[hd],[x0,z0]=at(c,w),[x1,z1]=at(a,b),isBox=lv==1&&a==3&&b==1;tone(110,150,.4,'sawtooth',.035);
+  if(wall(a,b)||isBox){await go(.28,t=>{bot.position.x=x0+(x1-x0)*.3*t;bot.position.z=z0+(z1-z0)*.3*t});if(isBox){[c,w]=[a,b];return'goal'}tone(160,60,.2,'square',.12);await go(.3,t=>{const q=(1-t)*.3;bot.position.x=x0+(x1-x0)*q;bot.position.z=z0+(z1-z0)*q;bod.rotation.x=Math.sin(t*9)*.12*(1-t)});return'bonk'}
+  await go(.5,t=>{bot.position.x=x0+(x1-x0)*t;bot.position.z=z0+(z1-z0)*t;whl.forEach(o=>o.rotation.x=-t*7);bod.rotation.x=Math.sin(t*Math.PI*2)*.05});[c,w]=[a,b];return lv==0&&c==4&&w==2?'goal':''}
+ if(k=='l'||k=='r'){const d=k=='r'?1:-1;tone(200,260,.25,'sawtooth',.03);await go(.38,t=>bot.rotation.y=y0-d*t*Math.PI/2);hd=(hd+d+4)%4;bot.rotation.y=ang(hd)}
+ if(k=='s'){tone(220,900,.7,'triangle',.08);if(!calm)await go(.8,t=>{bot.rotation.y=y0-t*Math.PI*2;head.rotation.y=Math.sin(t*Math.PI)*-.7});bot.rotation.y=y0;head.rotation.y=0}
+ if(k=='i'){tone(900,900,.1,'sine',.08);const on=lampL.intensity>1;await go(.35,t=>lampL.intensity=on?70*(1-t):70*t);if(on)lampL.intensity=0}
+ if(k=='b'){tone(880,880,.1,'square',.07);tone(1320,1320,.14,'square',.07,.13);await go(.35,t=>{tipM.emissiveIntensity=.7+Math.sin(t*Math.PI)*5;head.position.y=1.32+Math.abs(Math.sin(t*Math.PI*2))*.12});tipM.emissiveIntensity=.7;head.position.y=1.32}
+ return''}
+const nap=s=>go(s,()=>{});
+$('#run').onclick=async()=>{if(busy){tok++;msg('Stopped.');return}if(!P.length)return msg('Tap some blocks first.');const me=++tok,L=LV[lv];lock(true);msg('');lampL.intensity=0;if(L.s)place(...L.s,0);await nap(.15);
+ let res='';for(let n=0;n<(L.loop?6:1)&&!res;n++)for(let i=0;i<P.length&&!res;i++){if(me!=tok){res='stop';break}draw(i);res=await act(P[i]);if(!res)await nap(.07)}
+ draw();if(res=='goal'&&me==tok)return done();lock(false);
+ if(lv==2){if(res=='bonk')msg('Bonk.');return}if(res=='bonk')msg("Bonk. Something's in the way.");else if(res!='stop')msg(lv?"Not yet. Watch where he ends up.":'Close. What does he need next?')};
+$('#clear').onclick=()=>{P=[];msg('');draw()};$('#hint2').onclick=()=>{const L=LV[lv],i=Math.min(hn++,L.h.length-1);if(L.a.length&&i==1)P=L.a.slice(0,3);if(L.a.length&&i>=2)P=[...L.a];draw();msg(L.h[i])};
+$('#skip2').onclick=()=>{tok++;showGift()};
+$('#more').onclick=()=>{tok++;$('#gift').classList.remove('in');$('#gift').inert=true;$('#lab').inert=false;$('#skip2').textContent="Read Dad's note again";lock(false);level(2);$('#run').focus({preventScroll:true})};
+function level(n){lv=n;P=[];hn=0;$('#gtext').textContent=LV[n].t;msg(n==0?'Tap blocks to build his program.':'');draw();if(LV[n].s)place(...LV[n].s,0);bat.visible=n==0;if(n==0){const[x,z]=at(4,2);bat.position.set(x,0,z)}bx.visible=n>0;const[x,z]=at(3,1);bx.position.set(x,0,z);if(n==2){place(2,3,0);flaps.forEach(([p,d])=>p.rotation.z=-d*2.1)}}
+async function done(){
+ if(lv==0){msg('Got it. He has power now.');[523,659,784].forEach((f,i)=>tone(f,f,.2,'triangle',.14,i*.09));const p0=bat.position.clone();await go(.6,t=>{bat.position.set(p0.x,t*2,p0.z);bat.scale.setScalar(1-t*.95);bat.rotation.y=t*6;eyM.emissiveIntensity=2.2+t*2});bat.visible=false;bat.scale.setScalar(1);await act('s');const s0=bot.position.clone(),[x,z]=at(...LV[1].s),y=bot.rotation.y;const y1=ang(0)+(Math.round(y/(Math.PI*2))*Math.PI*2);await go(.9,t=>{bot.position.lerpVectors(s0,new T.Vector3(x,0,z),t);bot.position.y=Math.sin(t*Math.PI)*1.6;bot.rotation.y=y+(y1-y)*t});level(1);await go(.5,t=>bx.position.y=(1-t)*7,t=>t*t);tone(120,50,.18,'triangle',.3);lock(false);return}
+ msg('Nice!');[392,523,659,784,1047].forEach((f,i)=>tone(f,f,.35,'triangle',.15,i*.1));await go(.8,t=>{flaps.forEach(([p,d])=>p.rotation.z=-d*2.1*t);glow.intensity=60*t},t=>1-(1-t)**3);burst();{const y=bot.rotation.y,e=Math.PI+.25+Math.round((y-Math.PI)/(Math.PI*2))*Math.PI*2;await go(.5,t=>bot.rotation.y=y+(e-y)*t)}await act('b');await nap(calm?.1:.9);showGift()}
+// sparks out of the box
+const N=120,sp=new T.InstancedMesh(new T.BoxGeometry(.16,.16,.16),new T.MeshBasicMaterial(),N),sv=[],o3=new T.Object3D();sp.visible=false;sp.frustumCulled=false;sc.add(sp);{const q=new T.Color();for(let i=0;i<N;i++)sp.setColorAt(i,q.set(C[i%6]))}
+function burst(){if(calm)return;sp.visible=true;sv.length=0;for(let i=0;i<N;i++)sv.push({p:bx.position.clone().setY(1.2),v:new T.Vector3((Math.random()-.5)*7,6+Math.random()*7,(Math.random()-.5)*7)})}
+level(0);lock(true);bot.rotation.y=Math.PI+.25;(async()=>{await nap(.7);await act('b');await nap(.3);const y=bot.rotation.y;await go(.6,t=>bot.rotation.y=y*(1-t));bot.rotation.y=0;lock(false);$('#blocks button').focus({preventScroll:true})})();let last=performance.now(),bl=2;
+r.setAnimationLoop(now=>{const dt=Math.min(.05,(now-last)/1000);last=now;for(let i=tw.length-1;i>=0;i--){const a=tw[i];a.t+=dt;const k=Math.min(1,a.t/a.d);a.f(a.e(k));if(k>=1){tw.splice(i,1);a.q()}}
+ if(!calm){bod.position.y=Math.sin(now/420)*.018;bl-=dt;const cs=bl<.12?.1:1;eyes.forEach(e=>e.scale.y=cs);if(bl<0)bl=2+Math.random()*3;if(!busy)head.rotation.y=Math.sin(now/1700)*.22;
+ if(sv.length)sv.forEach((q,i)=>{q.v.y-=17*dt;q.p.addScaledVector(q.v,dt);if(q.p.y<.08){q.p.y=.08;q.v.multiplyScalar(.4)}o3.position.copy(q.p);o3.rotation.set(q.p.x*3,q.p.z*3,i);o3.updateMatrix();sp.setMatrixAt(i,o3.matrix)}),sp.instanceMatrix.needsUpdate=true}
+ r.render(sc,cam)});
+window._t={get lv(){return lv},get busy(){return busy}};
+}
 </script></body></html>
